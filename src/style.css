@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import "tailwindcss";
+
+
+@utility smooth-action {
+  transition: transform 0.3s ease-out;
+}
+@theme {
+  --color-wine-dark: #020304;
+  --color-wine-light: #fff;
+  --color-orange-button: #c0392b;
+  --color-gray: #1b1c1d;
+  --color-amber-500: #ff9900;
+  --font-sans: "Inter", sans-serif;
+  --font-heading: "Playfair Display", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  text-rendering: geometricPrecision;
+}
+
+.smooth-action {
+  transition-property: color, background-color, border-color, opacity, box-shadow, transform;
+  transition-duration: 520ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity, box-shadow;
+}
+
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 460ms cubic-bezier(0.16, 1, 0.3, 1), transform 460ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-10px);
+}
